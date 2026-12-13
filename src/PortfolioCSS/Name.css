@@ -1,27 +1,38 @@
-@media (max-width:706px) {
-    .shapeChange {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-    }
-    .Textuh {
-        margin-top: 20px;
-        text-align: center;
-    }
-    .button {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
-    
-    .profile-image{
-        width:210px;
-        height:260px;
-    }
+/* Hero section */
+.hero {
+  min-height: calc(100vh - 70px);
+  display: flex;
+  align-items: center;
+  padding: 48px 0;
 }
-.socialLinks span:hover{
-    width:fit-content;
-    cursor:pointer;
-    scale:1.2;
+
+.hero h1 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.hero-img {
+  width: min(320px, 72vw);
+  border-radius: 24px;
+  border: 6px solid var(--surface);
+  box-shadow: var(--shadow-lg);
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+.hero-img:hover {
+  transform: scale(1.03) rotate(-1deg);
+}
+
+@media (max-width: 767px) {
+  .hero-text {
+    text-align: center;
+  }
+  .hero-text .section-title::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .hero-cta,
+  .socialLinks {
+    justify-content: center;
+  }
 }

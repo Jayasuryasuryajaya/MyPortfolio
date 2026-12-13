@@ -1,32 +1,32 @@
 import React from "react";
-import RootNav from './RootNav.jsx'
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap-icons/font/bootstrap-icons.css';
 import { ToastContainer } from "react-toastify";
-import { Routes, Route } from 'react-router-dom';
+import { Element } from 'react-scroll';
 import FrontPage from './FrontPage.jsx';
-const Experience = React.lazy(() => import('./Experience.jsx'))
-const About = React.lazy(() => import('./About.jsx'));
-const Name = React.lazy(() => import('./Name.jsx'));
-const Skills = React.lazy(() => import('./Skills.jsx'))
-const Contact = React.lazy(() => import('./Contact.jsx'));
-const Project = React.lazy(() => import('./Project.jsx'))
+import RootNav from './RootNav.jsx';
+import Name from './Name.jsx';
+import Skills from './Skills.jsx';
+import Project from './Project.jsx';
+import Experience from './Experience.jsx';
+import About from './About.jsx';
+import Contact from './Contact.jsx';
+
+// One-page site: every section renders here, the navbar scrolls between them
 const Home = () => {
   return (
-    <div className="fonts position-sticky top-0">
+    <div className="fonts">
       <ToastContainer theme='dark' />
+      <FrontPage />
       <RootNav />
-      <Routes>
-        <Route path='/' element={<FrontPage/>}/>
-        <Route path='/Home' element={<Name />} />
-        <Route path='/Skills' element={<Skills />} />
-        <Route path='/Project' element={<Project />} />
-        <Route path='/Experience' element={<Experience />} />
-        <Route path='/About' element={<About />} />
-        <Route path='/Contact' element={<Contact />} />
-
-
-      </Routes>
+      <main>
+        <Element name="home"><Name /></Element>
+        <Element name="skills"><Skills /></Element>
+        <Element name="projects"><Project /></Element>
+        <Element name="experience"><Experience /></Element>
+        <Element name="about"><About /></Element>
+        <Element name="contact"><Contact /></Element>
+      </main>
     </div>
   );
 };

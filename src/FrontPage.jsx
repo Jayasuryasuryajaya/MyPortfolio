@@ -1,22 +1,23 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import './PortfolioCSS/Front.css';
-import { useNavigate } from 'react-router-dom';
+import PROFILE from './profile';
 
+// Intro overlay: plays once over the page, then removes itself
 const FrontPage = () => {
-  const navigate=useNavigate()
-useEffect(()=>{
-  const timer = setTimeout(() => {
-    navigate('/Home')
-  }, 3000);
-  return () => clearTimeout(timer);
-})
+  const [visible, setVisible] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setVisible(false), 3100);
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (!visible) return null;
+
   return (
-    <div className={`text-container `}>
-      <div className={ `text` }>Hello! <br />I'm JayaSurya</div>
+    <div className="text-container">
+      <div className="text">Hello! <br />I'm {PROFILE.name}</div>
     </div>
   );
 };
-
-
 
 export default FrontPage;
