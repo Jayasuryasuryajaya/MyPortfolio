@@ -1,22 +1,225 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Cooper BT', sans-serif;
-  }
- 
-   @media (max-width: 992px) { 
-    .navbar-nav .nav-item {
-      text-align: center;
-      padding: 0.5rem 0;
-    }
-  }
-  @media (min-width: 992px) {
-    .navbar-nav {
-      justify-content: flex-end;
-    }
-  }
-ul li i:hover{
-   color:white;
+/* ============================================================
+   THEME — change the two colors below to retheme the whole site
+   ============================================================ */
+:root {
+  --primary-color: #c0c0c0;   /* silver */
+  --secondary-color: #2a2a2a; /* dark charcoal */
+  --link-color: #0d6efd;      /* blue, for external links like the company arrow */
+
+  /* Derived shades — all computed from the two colors above */
+  --bg: color-mix(in srgb, var(--primary-color) 45%, white);
+  --surface: color-mix(in srgb, var(--primary-color) 12%, white);
+  --border-soft: color-mix(in srgb, var(--secondary-color) 18%, transparent);
+  --muted: color-mix(in srgb, var(--secondary-color) 62%, var(--primary-color));
+  --shadow: 0 10px 30px color-mix(in srgb, var(--secondary-color) 16%, transparent);
+  --shadow-lg: 0 18px 44px color-mix(in srgb, var(--secondary-color) 26%, transparent);
 }
-  
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Cooper BT', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--secondary-color);
+}
+
+/* ---------- Sections ---------- */
+.section {
+  padding: 90px 0 40px;
+}
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+}
+.section-title {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  display: inline-block;
+  position: relative;
+  padding-bottom: 0.55rem;
+  margin-bottom: 2rem;
+}
+.section-title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 56px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--secondary-color);
+}
+.text-center .section-title::after {
+  left: 50%;
+  transform: translateX(-50%);
+}
+.text-muted-theme {
+  color: var(--muted);
+}
+
+/* ---------- Navbar ---------- */
+.navbar-elegant {
+  background: color-mix(in srgb, var(--primary-color) 70%, white);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 14px color-mix(in srgb, var(--secondary-color) 15%, transparent);
+}
+.navbar-elegant .navbar-brand {
+  color: var(--secondary-color);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+.navbar-elegant .nav-link {
+  color: var(--secondary-color);
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+  margin: 0 0.3rem;
+}
+.navbar-elegant .nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0.25rem;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--secondary-color);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+.navbar-elegant .nav-link:hover::after,
+.navbar-elegant .nav-link.active::after {
+  transform: scaleX(1);
+}
+
+/* ---------- Cards ---------- */
+.card-elegant {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.card-elegant:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ---------- Buttons ---------- */
+.btn-theme,
+.btn-outline-theme {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.55rem 1.5rem;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  border: 2px solid var(--secondary-color);
+}
+.btn-theme {
+  background: var(--secondary-color);
+  color: #fff;
+}
+.btn-theme:hover {
+  background: transparent;
+  color: var(--secondary-color);
+  transform: translateY(-2px);
+}
+.btn-outline-theme {
+  background: transparent;
+  color: var(--secondary-color);
+}
+.btn-outline-theme:hover {
+  background: var(--secondary-color);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* ---------- Social icons ---------- */
+.social-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--secondary-color);
+  color: var(--secondary-color);
+  background: transparent;
+  cursor: pointer;
+  font-size: 1.15rem;
+  transition: all 0.22s ease;
+}
+.social-icon:hover {
+  background: var(--secondary-color);
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+/* ---------- Chips & badges ---------- */
+.chip {
+  display: inline-block;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+  background: var(--surface);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--secondary-color);
+}
+.badge-duration {
+  background: var(--secondary-color);
+  color: #fff;
+  border-radius: 999px;
+  padding: 0.35rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  height: fit-content;
+}
+
+/* ---------- Timeline (Experience) ---------- */
+.timeline {
+  position: relative;
+  padding-left: 1.75rem;
+  border-left: 2px solid var(--border-soft);
+}
+.timeline-item {
+  position: relative;
+}
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: calc(-1.75rem - 8px);
+  top: 1.7rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--secondary-color);
+  box-shadow: 0 0 0 4px var(--bg);
+}
+
+/* ---------- Forms ---------- */
+.form-control:focus {
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--secondary-color) 20%, transparent);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  padding: 2.5rem 0 1.5rem;
+  margin-top: 4rem;
+}

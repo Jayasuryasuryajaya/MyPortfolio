@@ -1,46 +1,48 @@
+/* Intro splash — a full-screen overlay that fades out to reveal the site */
 .text-container {
-    background-color: green; 
-    padding: 20px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-  }
-  
-  .text {
-    font-family: 'Cooper BT', sans-serif;
-    font-size: 48px;
-    font-weight: bold;
-    color: white;
-    white-space: nowrap;
-    margin-top: -200px;
-    opacity: 0;
-    transition: opacity 2.5s ease-in-out; 
-  }
-  .text {
-    animation: bounce 3s ease-out 0.5s 1;
-  }
-  @keyframes bounce {
-    0% {
-      transform: scale(1); 
-      opacity:0
-    }
-    20%,30%{
-      transform: scale(1);
-      opacity: 1;
-    }
-    40%,50%{
-        transform: scale(1);
-        opacity: 1;
-    }
-    80% {
-      transform: scale(1.82); 
-      opacity: 1;
-    }
-    100%{
-    transform: scale(2);
-      opacity:0;
-    }
-  }
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  background-color: var(--secondary-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: curtain 0.6s ease-in 2.4s forwards;
+}
 
-  
+.text {
+  font-family: 'Cooper BT', 'Segoe UI', system-ui, sans-serif;
+  font-size: 48px;
+  font-weight: bold;
+  color: var(--primary-color);
+  white-space: nowrap;
+  text-align: center;
+  opacity: 0;
+  animation: bounce 2.4s ease-out 0.2s 1;
+}
+
+@keyframes bounce {
+  0% {
+    transform: scale(1);
+    opacity: 0;
+  }
+  20%, 60% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  85% {
+    transform: scale(1.6);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+@keyframes curtain {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
